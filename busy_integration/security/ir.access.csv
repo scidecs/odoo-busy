@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_busy_instance_manager,busy.instance manager,busy.instance,account.group_account_manager,crud,
+access_busy_mapping_manager,busy.mapping manager,busy.mapping,account.group_account_manager,crud,
+access_busy_sync_queue_manager,busy.sync.queue manager,busy.sync.queue,account.group_account_manager,crud,
+access_busy_sync_log_manager,busy.sync.log manager,busy.sync.log,account.group_account_manager,crud,
+access_busy_onboarding_manager,busy.onboarding.wizard manager,busy.onboarding.wizard,account.group_account_manager,crud,
+rule_busy_instance_company,Busy connection: own companies,busy.instance,,crud,"[('company_id', 'in', company_ids)]"
+rule_busy_mapping_company,Busy link: own companies,busy.mapping,,crud,"[('company_id', 'in', company_ids)]"
+rule_busy_queue_company,Busy queue: own companies,busy.sync.queue,,crud,"[('company_id', 'in', company_ids)]"
+rule_busy_log_company,Busy log: own companies,busy.sync.log,,crud,"[('company_id', 'in', company_ids)]"
