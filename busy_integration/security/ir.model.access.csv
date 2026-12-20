@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_busy_instance_manager,busy.instance manager,model_busy_instance,account.group_account_manager,1,1,1,1
+access_busy_mapping_manager,busy.mapping manager,model_busy_mapping,account.group_account_manager,1,1,1,1
+access_busy_sync_queue_manager,busy.sync.queue manager,model_busy_sync_queue,account.group_account_manager,1,1,1,1
+access_busy_sync_log_manager,busy.sync.log manager,model_busy_sync_log,account.group_account_manager,1,1,1,1
+access_busy_onboarding_manager,busy.onboarding.wizard manager,model_busy_onboarding_wizard,account.group_account_manager,1,1,1,1

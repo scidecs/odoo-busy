@@ -1,0 +1,26 @@
+# Changelog
+
+## 1.0.0 (2026-12-20)
+
+First release, for Odoo 18.0, 19.0 and 20.0 (Community and Enterprise).
+
+- Connection per company with an onboarding wizard, an agent token and per-type directions
+  (Odoo → Busy, Busy → Odoo, both, off) for ledgers, parties, items, sales invoices and
+  purchase bills.
+- Odoo → Busy: parties, items and ledgers as Busy masters; posted sales invoices and purchase
+  bills as Busy Sale/Purchase vouchers with GST rate and amount per line and local or
+  inter-state sale/purchase type. Cancelling or resetting an invoice deletes the voucher in
+  Busy.
+- Busy → Odoo: masters and vouchers read by the agent, applied as partners, products, accounts
+  and draft invoices/bills with matching GST taxes.
+- Durable outbound queue with leases, retries and one delivery in flight per record. Identity
+  map to Busy `Code` / `VchCode`. Skips identical payloads and suppresses echoes in both
+  directions.
+- Format check: the agent uploads Busy's own XML for one party, item, sale and purchase.
+- **Re-read Busy** makes the agent send every Busy record again (unchanged ones are skipped).
+- Windows agent (`agent/busy_agent.py`) for Busy's COM component, Access and SQL Server
+  editions, with local state so a restart does not resend everything.
+- "Need help? Free consultation" links on the connection form and in the set-up wizard. The store
+  page uses only mailto: links, the WhatsApp number as text and a QR code, because Odoo Apps strips
+  other external links.
+- Daily clean-up of finished queue items and logs older than 90 days.

@@ -1,0 +1,8 @@
+Copyright 2026 Scidecs
+
+The Odoo–Busy integration source in this repository is distributed under the GNU Lesser General
+Public License version 3. See LICENSE and the `license` field in
+`busy_integration/__manifest__.py`.
+
+BUSY is a trademark of Busy Infotech Pvt. Ltd. Odoo is a trademark of Odoo S.A. The connector
+is independently developed by Scidecs and is not affiliated with or endorsed by Busy Infotech.

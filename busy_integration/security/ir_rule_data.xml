@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_busy_instance_company" model="ir.rule">
+        <field name="name">Busy connection: own companies</field>
+        <field name="model_id" ref="model_busy_instance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_busy_mapping_company" model="ir.rule">
+        <field name="name">Busy link: own companies</field>
+        <field name="model_id" ref="model_busy_mapping"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_busy_queue_company" model="ir.rule">
+        <field name="name">Busy queue: own companies</field>
+        <field name="model_id" ref="model_busy_sync_queue"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_busy_log_company" model="ir.rule">
+        <field name="name">Busy log: own companies</field>
+        <field name="model_id" ref="model_busy_sync_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
