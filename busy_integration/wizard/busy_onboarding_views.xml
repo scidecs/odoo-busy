@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="busy_onboarding_wizard_form" model="ir.ui.view">
+        <field name="name">busy.onboarding.wizard.form</field>
+        <field name="model">busy.onboarding.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Connect Odoo to Busy">
+                <p class="text-muted">
+                    The Busy agent runs on the Windows PC where Busy is installed. It talks to Busy
+                    locally and to Odoo over HTTPS, so no port is opened on that PC.
+                </p>
+                <group>
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="start" widget="radio"/>
+                    <field name="dir_sale"/>
+                    <field name="dir_purchase"/>
+                    <field name="scan_from"/>
+                </group>
+                <div class="alert alert-info mb-3" role="note">
+                    <strong>Need help? Free consultation.</strong>
+                    Scidecs builds this connector and helps with set-up, Busy to Odoo migration and support:
+                    <a href="https://www.scidecs.com/contact?source=odoo-app-busy" target="_blank" rel="noopener">book a free consultation</a>
+                    &#8226; <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20am%20using%20Odoo%20Busy%20Integration%20and%20need%20help%20with%20" target="_blank" rel="noopener">WhatsApp +91 80951 95951</a>
+                    &#8226; <a href="mailto:hello@scidecs.com?subject=Odoo%20Busy%20Integration%20-%20free%20consultation">hello@scidecs.com</a>
+                </div>
+                <footer>
+                    <button name="action_create" type="object" string="Create connection" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_busy_onboarding" model="ir.actions.act_window">
+        <field name="name">Connect Odoo to Busy</field>
+        <field name="res_model">busy.onboarding.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

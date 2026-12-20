@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_busy_root" name="Busy" sequence="62"
+              web_icon="busy_integration,static/description/icon.png"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_busy_connections" name="Connections" parent="menu_busy_root"
+              action="action_busy_instance" sequence="10"/>
+    <menuitem id="menu_busy_connect" name="Connect to Busy" parent="menu_busy_root"
+              action="action_busy_onboarding" sequence="15"/>
+    <menuitem id="menu_busy_queue" name="Queue" parent="menu_busy_root"
+              action="action_busy_sync_queue" sequence="20"/>
+    <menuitem id="menu_busy_links" name="Links" parent="menu_busy_root"
+              action="action_busy_mapping" sequence="30"/>
+    <menuitem id="menu_busy_log" name="Sync log" parent="menu_busy_root"
+              action="action_busy_sync_log" sequence="40"/>
+</odoo>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="busy_instance_list" model="ir.ui.view">
+        <field name="name">busy.instance.list</field>
+        <field name="model">busy.instance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="busy_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'online'"
+                       decoration-danger="state == 'offline'"/>
+                <field name="agent_last_seen"/>
+                <field name="pending_count"/>
+                <field name="failed_count" decoration-danger="failed_count &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="busy_instance_form" model="ir.ui.view">
+        <field name="name">busy.instance.form</field>
+        <field name="model">busy.instance</field>
+        <field name="arch" type="xml">
+            <form string="Busy connection">
+                <header>
+                    <button name="action_push_masters" type="object" string="Send masters to Busy"
+                            help="Queue every customer, vendor and product for Busy (first load)."/>
+                    <button name="action_request_probe" type="object" string="Check Busy formats"
+                            help="Ask the agent for Busy's own XML of one party, item and voucher."/>
+                    <button name="action_rescan" type="object" string="Re-read Busy"
+                            help="The agent sends every Busy record again; unchanged ones are skipped."/>
+                    <button name="action_retry_failed" type="object" string="Retry failed"
+                            invisible="failed_count == 0"/>
+                    <button name="action_generate_token" type="object" string="New agent token"
+                            confirm="The running agent stops working until it gets the new token. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_queue" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="pending_count" widget="statinfo" string="Pending"/>
+                        </button>
+                        <button name="action_open_queue" type="object" class="oe_stat_button" icon="fa-warning">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                        <button name="action_open_mappings" type="object" class="oe_stat_button" icon="fa-link">
+                            <field name="mapping_count" widget="statinfo" string="Links"/>
+                        </button>
+                        <button name="action_open_logs" type="object" class="oe_stat_button" icon="fa-list">
+                            <field name="log_count" widget="statinfo" string="Log"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Busy – My Company"/></h1>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="busy_company"/>
+                            <field name="agent_last_seen"/>
+                            <field name="agent_version"/>
+                            <field name="poll_interval"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Agent">
+                            <field name="agent_token" widget="CopyClipboardChar" readonly="1"/>
+                            <field name="agent_command" widget="CopyClipboardChar"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-3" role="note">
+                        <strong>Need help? Free consultation.</strong>
+                        Scidecs builds this connector and helps with set-up, Busy to Odoo migration and support:
+                        <a href="https://www.scidecs.com/contact?source=odoo-app-busy" target="_blank" rel="noopener">book a free consultation</a>
+                        &#8226; <a href="https://wa.me/918095195951?text=Hi%20Scidecs%2C%20I%20am%20using%20Odoo%20Busy%20Integration%20and%20need%20help%20with%20" target="_blank" rel="noopener">WhatsApp +91 80951 95951</a>
+                        &#8226; <a href="mailto:hello@scidecs.com?subject=Odoo%20Busy%20Integration%20-%20free%20consultation">hello@scidecs.com</a>
+                    </div>
+                    <notebook>
+                        <page string="What syncs" name="rules">
+                            <group>
+                                <group string="Masters">
+                                    <field name="dir_ledger"/>
+                                    <field name="dir_party"/>
+                                    <field name="dir_item"/>
+                                </group>
+                                <group string="Vouchers">
+                                    <field name="dir_sale"/>
+                                    <field name="dir_purchase"/>
+                                    <field name="scan_from"/>
+                                    <field name="inbound_post"/>
+                                    <field name="sale_journal_id"/>
+                                    <field name="purchase_journal_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Busy settings" name="busy">
+                            <group>
+                                <group string="Voucher series and GST types">
+                                    <field name="sale_series"/>
+                                    <field name="purchase_series"/>
+                                    <field name="local_sale_type"/>
+                                    <field name="interstate_sale_type"/>
+                                    <field name="local_purchase_type"/>
+                                    <field name="interstate_purchase_type"/>
+                                    <field name="material_centre"/>
+                                </group>
+                                <group string="Groups and items">
+                                    <field name="debtor_groups"/>
+                                    <field name="creditor_groups"/>
+                                    <field name="item_group"/>
+                                    <field name="service_item"/>
+                                </group>
+                                <group string="Busy type codes" groups="base.group_no_one">
+                                    <field name="sale_vch_type"/>
+                                    <field name="purchase_vch_type"/>
+                                    <field name="account_master_type"/>
+                                    <field name="item_master_type"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Format check" name="probe">
+                            <p class="text-muted">
+                                Busy's own XML for one existing party, item and voucher, sent by the agent.
+                                Compare it with what Odoo sends before going live.
+                            </p>
+                            <group>
+                                <field name="probe_requested"/>
+                                <field name="probe_date"/>
+                            </group>
+                            <group string="Party"><field name="probe_party_xml" nolabel="1" colspan="2"/></group>
+                            <group string="Item"><field name="probe_item_xml" nolabel="1" colspan="2"/></group>
+                            <group string="Sale"><field name="probe_sale_xml" nolabel="1" colspan="2"/></group>
+                            <group string="Purchase"><field name="probe_purchase_xml" nolabel="1" colspan="2"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_busy_instance" model="ir.actions.act_window">
+        <field name="name">Busy connections</field>
+        <field name="res_model">busy.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect Odoo to Busy</p>
+            <p>Use <b>Connect to Busy</b> to create a connection, then start the agent on the Busy PC.</p>
+        </field>
+    </record>
+</odoo>
