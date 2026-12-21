@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (21 December 2026)
+
+- **Updates & Alerts** (Busy > Updates & Alerts): shows when a newer version or a critical bug fix is
+  waiting for this database. Register an email and phone / WhatsApp (optional) to be told about
+  critical fixes.
+- **Usage reporting:** to check for updates the app reports once a day to Scidecs: an install ID,
+  the Odoo address, the Odoo company names and country, Odoo and app versions, user counts,
+  the number of Busy connections with their state and agent version, links and queue counts, and the alert contact if entered. Never accounting, customer, product or stock data, Busy company names, agent tokens or passwords.
+  Turn it off on the same screen.
+
 ## 1.0.0 (2026-12-20)
 
 First release, for Odoo 18.0, 19.0 and 20.0 (Community and Enterprise).
