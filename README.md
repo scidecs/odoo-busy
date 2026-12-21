@@ -85,6 +85,21 @@ agent tests pass.
 - Deletions in Busy are not mirrored into Odoo.
 - Busy's COM server is 32-bit. The agent needs 32-bit Python with pywin32.
 
+## Usage reporting and update alerts
+
+From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
+alert contact, so it can show update and critical-fix alerts in *Busy > Updates & Alerts*.
+
+Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
+company names and the main company's country, Odoo and app versions and edition, the number of
+companies and internal users, the number of Busy connections with their state and agent version, links and queue counts, and the alert contact name, email and phone
+only if someone entered them.
+
+Never sent: accounting, customer, product or stock data, Busy company names, agent tokens or passwords.
+
+Choose *Off* on that screen to stop it; nothing is then sent and no alerts are shown. A failed
+request never affects the app. The code is in `busy_integration/models/scidecs_usage.py`.
+
 ## Support
 
 Scidecs: [www.scidecs.com/odoo-busy-integration](https://www.scidecs.com/odoo-busy-integration),
