@@ -14,7 +14,7 @@ Masters: parties (customers and vendors with GSTIN, state, address), items (HSN,
 and ledgers. Vouchers: GST sales invoices and purchase bills, with local and inter-state Busy
 sale/purchase types. Durable outbound queue, identity map, echo suppression and a sync log.
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Accounting",
     "author": "Scidecs",
     "maintainer": "Scidecs",
@@ -30,6 +30,7 @@ sale/purchase types. Durable outbound queue, identity map, echo suppression and 
         "views/busy_sync_views.xml",
         "wizard/busy_onboarding_views.xml",
         "views/busy_menus.xml",
+        "data/scidecs_usage_data.xml",
     ],
     "images": ["static/description/cover.png"],
     "application": True,
