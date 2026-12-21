@@ -8,3 +8,4 @@ rule_busy_instance_company,Busy connection: own companies,busy.instance,,crud,"[
 rule_busy_mapping_company,Busy link: own companies,busy.mapping,,crud,"[('company_id', 'in', company_ids)]"
 rule_busy_queue_company,Busy queue: own companies,busy.sync.queue,,crud,"[('company_id', 'in', company_ids)]"
 rule_busy_log_company,Busy log: own companies,busy.sync.log,,crud,"[('company_id', 'in', company_ids)]"
+access_busy_usage_settings,busy.usage.settings,busy.usage.settings,base.group_system,crud,
