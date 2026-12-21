@@ -4,3 +4,4 @@ access_busy_mapping_manager,busy.mapping manager,model_busy_mapping,account.grou
 access_busy_sync_queue_manager,busy.sync.queue manager,model_busy_sync_queue,account.group_account_manager,1,1,1,1
 access_busy_sync_log_manager,busy.sync.log manager,model_busy_sync_log,account.group_account_manager,1,1,1,1
 access_busy_onboarding_manager,busy.onboarding.wizard manager,model_busy_onboarding_wizard,account.group_account_manager,1,1,1,1
+access_busy_usage_settings,busy.usage.settings,model_busy_usage_settings,base.group_system,1,1,1,1
