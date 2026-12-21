@@ -9,3 +9,4 @@ from . import res_partner
 from . import product
 from . import account_account
 from . import account_move
+from . import scidecs_usage
