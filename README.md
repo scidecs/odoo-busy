@@ -89,6 +89,7 @@ agent tests pass.
 
 From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
 alert contact, so it can show update and critical-fix alerts in *Busy > Updates & Alerts*.
+From 1.1.1 each administrator also gets one to-do per new version, removed after the upgrade.
 
 Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
 company names and the main company's country, Odoo and app versions and edition, the number of
