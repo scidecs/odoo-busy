@@ -3,7 +3,8 @@
 
 Once a day, and right after install, upgrade or a change of the alert contact, the module tells
 Scidecs which version runs where, and gets back the latest version and the bug notices that apply
-to the installed one. They are shown in Busy > Updates & Alerts.
+to the installed one. They are shown in Busy > Updates & Alerts,
+and each administrator gets one to-do per new version.
 
 What is sent: an anonymous install ID (a hash of the database UUID), the Odoo address
 (``web.base.url``), the names of the Odoo companies and the main company's country, Odoo and
@@ -277,6 +278,11 @@ class ScidecsUsage(models.AbstractModel):
     @api.model
     def _cron_report(self):
         self._report()
+        try:
+            with self.env.cr.savepoint():
+                self._sync_update_todos()
+        except Exception:  # a reminder must never stop the update check
+            _logger.exception("%s update reminder could not be prepared", MODULE)
 
     @api.model
     def _trigger_soon(self):
@@ -286,10 +292,10 @@ class ScidecsUsage(models.AbstractModel):
 
     # ------------------------------------------------------------------ display
     @api.model
-    def _notice_html(self):
-        """Banner for the Updates & Alerts screen; empty when up to date."""
+    def _update_status(self):
+        """What is waiting for this database, or ``None`` when it is up to date or reporting is off."""
         if not self._enabled():
-            return False
+            return None
         installed = self._module_version()
         latest = self._param("update_latest") or ""
         try:
@@ -300,9 +306,80 @@ class ScidecsUsage(models.AbstractModel):
         open_ = [a for a in advisories if version_tuple(a.get("fixed_in")) > current]
         newer = latest and version_tuple(latest) > current
         if not open_ and not newer:
-            return False
+            return None
         url = (self._param("update_url") or "").replace("{serie}", release.serie)
-        critical = any(a.get("severity") == "critical" for a in open_)
+        candidates = [a.get("fixed_in") for a in open_] + ([latest] if newer else [])
+        return {
+            "installed": installed,
+            "latest": latest,
+            "advisories": open_,
+            "critical": any(a.get("severity") == "critical" for a in open_),
+            "url": url,
+            "target": ".".join(str(n) for n in max(version_tuple(v) for v in candidates)),
+        }
+
+    @api.model
+    def _sync_update_todos(self):
+        """Ask every administrator once per new version to upgrade; clear the to-dos once it is done."""
+        status = self._update_status()
+        try:
+            ids = [int(i) for i in json.loads(self._param("update_todo_ids") or "[]")]
+        except (TypeError, ValueError):
+            ids = []
+        if status and self._param("update_todo_version") == status["target"]:
+            return
+        if not status and not ids:
+            return
+        # Only to-dos this app created: their ids are kept in a system parameter.
+        self.env["mail.activity"].sudo().browse(ids).exists().filtered(
+            lambda a: a.res_model == "res.partner" and MODULE in (a.note or "")).unlink()
+        created = []
+        if status:
+            admins = self.env["res.users"].sudo().search([("share", "=", False)]).filtered(
+                lambda user: user.has_group("base.group_system"))
+            partner = self.env["res.company"].sudo().search([], order="id", limit=1).partner_id
+            for user in admins[:20]:
+                created += partner.with_context(mail_activity_quick_update=True).activity_schedule(
+                    "mail.mail_activity_data_todo",
+                    # Due today: Odoo shows no number on the activity icon for later dates.
+                    date_deadline=fields.Date.context_today(self),
+                    summary=self.env._("Update Odoo Busy Integration to %s", status["target"]),
+                    note=self._todo_note(status),
+                    user_id=user.id,
+                ).ids
+        self._set("update_todo_ids", json.dumps(created))
+        self._set("update_todo_version", status["target"] if status else "")
+
+    @api.model
+    def _todo_note(self, status):
+        parts = [Markup("<p>%s</p>") % self.env._(
+            "This database runs version %(installed)s of Odoo Busy Integration. Version %(target)s is available.",
+            installed=status["installed"], target=status["target"])]
+        fixes = [a.get("title") for a in status["advisories"]] or [self._param("update_note")]
+        fixes = [fix for fix in fixes if fix]
+        if fixes:
+            parts.append(Markup("<p>%s</p><ul>%s</ul>") % (
+                self.env._("It fixes:"), Markup("").join(Markup("<li>%s</li>") % fix for fix in fixes)))
+        steps = []
+        if status["url"]:
+            steps.append(Markup("<a href='%s' target='_blank' rel='noopener'>%s</a>") % (
+                status["url"], self.env._("Download the update")))
+        steps += [
+            self.env._("Replace the folder %s in your addons folder with the new one.", MODULE),
+            self.env._("Restart Odoo."),
+            self.env._("Open Apps, find Odoo Busy Integration and choose Upgrade."),
+        ]
+        parts.append(Markup("<ol>%s</ol>") % Markup("").join(Markup("<li>%s</li>") % step for step in steps))
+        return Markup("").join(parts)
+
+    @api.model
+    def _notice_html(self):
+        """Banner for the Updates & Alerts screen; empty when up to date."""
+        status = self._update_status()
+        if not status:
+            return False
+        installed, latest, url = status["installed"], status["latest"], status["url"]
+        open_, critical = status["advisories"], status["critical"]
         parts = []
         if open_:
             parts.append(Markup("<b>%s</b>") % (
@@ -319,7 +396,7 @@ class ScidecsUsage(models.AbstractModel):
         parts.append(Markup("<div>%s %s</div>") % (version_line, self._param("update_note") or ""))
         if url:
             parts.append(Markup("<div><a href='%s' target='_blank' rel='noopener'>%s</a> %s</div>") % (
-                url, self.env._("Download the update"), self.env._("then upgrade the module in Apps and restart Odoo.")))
+                url, self.env._("Download the update"), self.env._("then replace the app folder, restart Odoo and upgrade the module in Apps.")))
         css = "alert-danger" if critical else "alert-warning"
         return Markup("<div class='alert %s mb-0' role='alert'>%s</div>") % (css, Markup("").join(parts))
 

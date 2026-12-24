@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (24 December 2026)
+
+- **Update to-do:** when a newer version or a critical fix is out, each administrator gets one to-do per
+  version in Odoo's activity menu, with the download link and steps. It is removed after the upgrade.
+  Turning off alerts in Busy > Updates & Alerts stops it.
+
 ## 1.1.0 (21 December 2026)
 
 - **Updates & Alerts** (Busy > Updates & Alerts): shows when a newer version or a critical bug fix is
