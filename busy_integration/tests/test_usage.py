@@ -2,6 +2,7 @@
 import json
 from unittest.mock import patch
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -45,6 +46,39 @@ class TestScidecsUsage(TransactionCase):
         notice = self.usage._notice_html()
         self.assertIn("Bug", notice)
         self.assertIn("alert-danger", notice)
+
+    def _answer(self, latest, advisories=()):
+        self.usage._store_answer({"ok": True, "latest": latest, "latest_note": "Fixes", "advisories": list(advisories),
+                                  "download_url": "https://apps.odoo.com/apps/modules/{serie}/" + MODULE})
+        self.usage._sync_update_todos()
+        ids = json.loads(self.usage._param("update_todo_ids") or "[]")
+        return self.env["mail.activity"].browse(ids).exists()
+
+    def test_update_todo_once_per_version_and_cleared(self):
+        admin = self.env.ref("base.user_admin")
+        installed = ".".join(self.usage._module_version().split(".")[2:])
+        self.assertFalse(self._answer(installed), "Up to date: nobody is disturbed")
+        todos = self._answer("9.9.8")
+        self.assertIn(admin, todos.user_id)
+        self.assertTrue(all(user.has_group("base.group_system") for user in todos.user_id))
+        self.assertEqual(len(todos), len(todos.user_id))
+        mine = todos.filtered(lambda a: a.user_id == admin)
+        self.assertIn("9.9.8", mine.summary)
+        self.assertIn("apps.odoo.com", mine.note)
+        self.assertEqual(mine.date_deadline, fields.Date.context_today(mine), "Counted on the activity icon")
+        self.assertEqual(self._answer("9.9.8"), todos, "Same version: no second to-do")
+        mine.unlink()
+        self.assertNotIn(admin, self._answer("9.9.8").user_id, "Dismissed: not asked again for this version")
+        newer = self._answer("9.9.9", [{"id": "X", "severity": "critical", "title": "<b>Bug</b>", "fixed_in": "9.9.9"}])
+        self.assertIn(admin, newer.user_id)
+        self.assertFalse((todos - mine).exists())
+        self.assertNotIn("<b>Bug</b>", newer[0].note)
+        self.assertFalse(self._answer(installed), "Upgraded: the to-dos are removed")
+        self.assertFalse(newer.exists())
+
+    def test_update_todo_respects_off_switch(self):
+        self.usage._set("usage_reporting", "off")
+        self.assertFalse(self._answer("9.9.9"))
 
     def test_off_switch(self):
         self.usage._set("usage_reporting", "off")
