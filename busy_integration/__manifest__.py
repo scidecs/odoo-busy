@@ -14,7 +14,7 @@ Masters: parties (customers and vendors with GSTIN, state, address), items (HSN,
 and ledgers. Vouchers: GST sales invoices and purchase bills, with local and inter-state Busy
 sale/purchase types. Durable outbound queue, identity map, echo suppression and a sync log.
 """,
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Accounting",
     "author": "Scidecs",
     "maintainer": "Scidecs",

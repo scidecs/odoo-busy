@@ -7,11 +7,11 @@
             <list create="0" decoration-danger="state == 'failed'" decoration-muted="state == 'done'">
                 <field name="create_date"/>
                 <field name="instance_id" optional="hide"/>
-                <field name="entity"/>
+                <field name="entity" width="130px"/>
                 <field name="operation"/>
-                <field name="record_name"/>
-                <field name="busy_code" optional="show"/>
-                <field name="state" widget="badge"/>
+                <field name="record_name" width="200px"/>
+                <field name="busy_code" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state in ('pending', 'sent')" decoration-danger="state == 'failed'"/>
                 <field name="attempts"/>
                 <field name="error" optional="show"/>
                 <button name="action_retry" type="object" string="Retry" icon="fa-repeat"
@@ -37,8 +37,8 @@
                             <field name="entity"/>
                             <field name="operation"/>
                             <field name="record_name"/>
-                            <field name="odoo_model"/>
-                            <field name="odoo_res_id"/>
+                            <field name="odoo_model" groups="base.group_no_one"/>
+                            <field name="odoo_res_id" groups="base.group_no_one"/>
                         </group>
                         <group>
                             <field name="busy_type"/>
@@ -65,7 +65,7 @@
                 <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
                 <group>
                     <filter name="by_entity" string="Type" context="{'group_by': 'entity'}"/>
-                    <filter name="by_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
                 </group>
             </search>
         </field>
@@ -122,10 +122,10 @@
             <list create="0" decoration-danger="level == 'error'" decoration-warning="level == 'warning'">
                 <field name="create_date"/>
                 <field name="instance_id" optional="hide"/>
-                <field name="direction"/>
-                <field name="entity"/>
+                <field name="direction" width="120px"/>
+                <field name="entity" width="130px"/>
                 <field name="level" widget="badge"/>
-                <field name="busy_ref" optional="show"/>
+                <field name="busy_ref" optional="hide"/>
                 <field name="message"/>
             </list>
         </field>
