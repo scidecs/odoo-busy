@@ -40,15 +40,15 @@ class BusyInstance(models.Model):
         help="The Busy company the agent opens, as reported by the agent (for example Comp0001).")
 
     # ------------------------------------------------------------ agent link
-    agent_token = fields.Char(copy=False, groups="account.group_account_manager")
-    agent_last_seen = fields.Datetime(readonly=True)
-    agent_version = fields.Char(readonly=True)
+    agent_token = fields.Char(string="Agent token", copy=False, groups="account.group_account_manager")
+    agent_last_seen = fields.Datetime(string="Agent last seen", readonly=True)
+    agent_version = fields.Char(string="Agent version", readonly=True)
     state = fields.Selection(
         [("draft", "Not connected"), ("online", "Online"), ("offline", "Offline")],
-        compute="_compute_state")
-    agent_command = fields.Char(compute="_compute_agent_command")
+        string="Status", compute="_compute_state")
+    agent_command = fields.Char(string="Agent command", compute="_compute_agent_command")
     poll_interval = fields.Integer(
-        default=60, help="Seconds between agent cycles (minimum 15).")
+        string="Agent cycle (seconds)", default=60, help="Seconds between agent cycles (minimum 15).")
     scan_from = fields.Date(
         string="Read Busy vouchers from", default=lambda self: _fy_start(),
         help="Busy vouchers dated before this day are never read into Odoo.")
@@ -93,8 +93,8 @@ class BusyInstance(models.Model):
                                     help="Raised to make the agent read every Busy record again.")
 
     # --------------------------------------------------------- format probe
-    probe_requested = fields.Boolean(readonly=True)
-    probe_date = fields.Datetime(readonly=True)
+    probe_requested = fields.Boolean(string="Waiting for the agent", readonly=True)
+    probe_date = fields.Datetime(string="Received on", readonly=True)
     probe_party_xml = fields.Text(readonly=True)
     probe_item_xml = fields.Text(readonly=True)
     probe_sale_xml = fields.Text(readonly=True)
