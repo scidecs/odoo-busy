@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.2 (December 2026)
+
+- New store page that describes every feature, the Windows agent and the limits, including that the
+  connector has not yet been run against a real Busy company.
+- Clearer labels on the connection, queue, links and sync log screens: Type, Status, Connection,
+  Agent last seen, Agent cycle (seconds). Queue items now show their record as the title, and the
+  Odoo model and record ID fields appear only in developer mode.
+- Wider Record and Type columns in the queue and the sync log, and a coloured status.
+- The set-up wizard says what happens when the voucher start date is left empty.
+- After an install or upgrade from Apps, an administrator is asked once for an email or phone number
+  for update alerts. *Skip* sends no contact details and the question is not asked again. The daily
+  usage report is separate and can be turned off in Busy > Updates & Alerts.
+
 ## 1.1.0 (21 December 2026)
 
 - **Updates & Alerts** (Busy > Updates & Alerts): shows when a newer version or a critical bug fix is
