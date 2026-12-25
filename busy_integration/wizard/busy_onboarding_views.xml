@@ -15,9 +15,9 @@
                     <field name="start" widget="radio"/>
                     <field name="dir_sale"/>
                     <field name="dir_purchase"/>
-                    <field name="scan_from"/>
+                    <field name="scan_from" placeholder="1 April of this financial year"/>
                 </group>
-                <div class="alert alert-info mb-3" role="note">
+                <div class="alert alert-info mb-3" role="status">
                     <strong>Need help? Free consultation.</strong>
                     Scidecs builds this connector and helps with set-up, Busy to Odoo migration and support:
                     <a href="https://www.scidecs.com/contact?source=odoo-app-busy" target="_blank" rel="noopener">book a free consultation</a>
