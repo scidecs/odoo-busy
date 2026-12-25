@@ -90,6 +90,9 @@ agent tests pass.
 From 1.1.0 the app reports once a day to Scidecs, and after install, upgrade or a change of the
 alert contact, so it can show update and critical-fix alerts in *Busy > Updates & Alerts*.
 From 1.1.1 each administrator also gets one to-do per new version, removed after the upgrade.
+From 1.1.2, after an install or upgrade from Apps, an administrator is asked once for an email
+or phone number for these alerts. *Skip* sends no contact details; the daily report above still
+runs unless it is turned off.
 
 Sent: an install ID (a hash of the database UUID), the Odoo address (`web.base.url`), the Odoo
 company names and the main company's country, Odoo and app versions and edition, the number of
