@@ -13,11 +13,11 @@ class BusySyncLog(models.Model):
     _description = "Busy sync log"
     _order = "id desc"
 
-    instance_id = fields.Many2one("busy.instance", required=True, ondelete="cascade", index=True)
+    instance_id = fields.Many2one("busy.instance", string="Connection", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="instance_id.company_id", store=True)
     direction = fields.Selection(
         [("odoo_to_busy", "Odoo → Busy"), ("busy_to_odoo", "Busy → Odoo")], required=True)
-    entity = fields.Selection(ENTITY_SELECTION)
+    entity = fields.Selection(ENTITY_SELECTION, string="Type")
     level = fields.Selection(
         [("info", "Info"), ("warning", "Warning"), ("error", "Error")], default="info", required=True)
     busy_ref = fields.Char(string="Busy reference")

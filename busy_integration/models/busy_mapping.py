@@ -26,9 +26,9 @@ class BusyMapping(models.Model):
     _order = "write_date desc, id desc"
     _rec_name = "busy_name"
 
-    instance_id = fields.Many2one("busy.instance", required=True, ondelete="cascade", index=True)
+    instance_id = fields.Many2one("busy.instance", string="Connection", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="instance_id.company_id", store=True, index=True)
-    entity = fields.Selection(ENTITY_SELECTION, required=True, index=True)
+    entity = fields.Selection(ENTITY_SELECTION, string="Type", required=True, index=True)
     odoo_model = fields.Char(required=True, index=True)
     odoo_res_id = fields.Integer(required=True, index=True)
     busy_code = fields.Char(string="Busy code", index=True,
@@ -38,7 +38,7 @@ class BusyMapping(models.Model):
     content_hash = fields.Char(help="Hash of the last XML Odoo sent to Busy.")
     inbound_hash = fields.Char(help="Hash of the last Busy XML seen for this object.")
     last_origin = fields.Selection([("odoo", "Odoo"), ("busy", "Busy")], string="Last change from")
-    last_sync = fields.Datetime()
+    last_sync = fields.Datetime(string="Last sync")
 
     sql_constraints(
         locals(),
