@@ -16,11 +16,12 @@ class BusyOnboarding(models.TransientModel):
         ("busy_first", "Busy has my data; read it into Odoo first"),
         ("odoo_first", "Odoo has my data; send it to Busy"),
         ("both", "Keep both in step from today"),
-    ], required=True, default="busy_first",
+    ], string="Where is your data now?", required=True, default="busy_first",
         help="Sets the starting directions; every one can be changed later on the connection.")
     dir_sale = fields.Selection(DIRECTIONS, string="Sales invoices", default="odoo_to_busy", required=True)
     dir_purchase = fields.Selection(DIRECTIONS, string="Purchase bills", default="odoo_to_busy", required=True)
-    scan_from = fields.Date(string="Read Busy vouchers from")
+    scan_from = fields.Date(string="Read Busy vouchers from",
+                            help="Leave empty to start from 1 April of this financial year.")
 
     def action_create(self):
         self.ensure_one()
